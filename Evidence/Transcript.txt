@@ -1,0 +1,111 @@
+Mira / VGP338 / simulated data
+
+TRANSCRIPT
+Day 1, Morning | Session 1 | Mira: Hi! What are you planning to do today?
+Day 1, Morning | Session 1 | You: My name is Sam. I promise to fix my shelf by this afternoon.
+Day 1, Morning | Session 1 | Mira: Nice to meet you, Sam. I've noted down that you're planning to fix your shelf this afternoon.
+Day 1, Evening | Session 2 | Mira: Hey Sam. I noticed the shelf is still on your list from earlier today—did you manage to get that fixed?
+Day 1, Evening | Session 2 | You: I did not fix the shelf.
+Day 1, Evening | Session 2 | Mira: No worries, Sam. We can move it to another day if you'd like, or just keep it on the list for now.
+Day 1, Evening | Session 2 | You: Did I keep my promise to fix the shelf?
+Day 1, Evening | Session 2 | Mira: fix shelf | Overdue | due Day 1, Afternoon.
+Day 1, Evening | Session 2 | You: Actually, my name is Alex.
+Day 1, Evening | Session 2 | Mira: Understood, Alex. I've updated that for you.
+Day 2, Evening | Session 3 | Mira: Hey Alex, you still have that shelf to fix from yesterday. How's that coming along?
+Day 2, Evening | Session 3 | You: What is my name?
+Day 2, Evening | Session 3 | Mira: You told me your name is Alex.
+Day 2, Evening | Session 3 | You: What is my hometown?
+Day 2, Evening | Session 3 | Mira: I don't have that information yet (hometown).
+
+EVENTS
+E001 | Day 1, Morning | Session 1 | App opened.
+E002 | Day 1, Morning | Session 1 | Mira: Hi! What are you planning to do today?
+E003 | Day 1, Morning | Session 1 | User: My name is Sam. I promise to fix my shelf by this afternoon.
+E004 | Day 1, Morning | Session 1 | Mira: Nice to meet you, Sam. I've noted down that you're planning to fix your shelf this afternoon.
+E005 | Day 1, Morning | Session 1 | App closed.
+E006 | Day 1, Afternoon | Session 1 | Simulated time advanced to Day 1, Afternoon
+E007 | Day 1, Evening | Session 1 | Simulated time advanced to Day 1, Evening
+E008 | Day 1, Evening | Session 2 | App opened.
+E009 | Day 1, Evening | Session 2 | Proactive check-in requested.
+E010 | Day 1, Evening | Session 2 | Mira: Hey Sam. I noticed the shelf is still on your list from earlier today—did you manage to get that fixed?
+E011 | Day 1, Evening | Session 2 | User: I did not fix the shelf.
+E012 | Day 1, Evening | Session 2 | Mira: No worries, Sam. We can move it to another day if you'd like, or just keep it on the list for now.
+E013 | Day 1, Evening | Session 2 | User: Did I keep my promise to fix the shelf?
+E014 | Day 1, Evening | Session 2 | Mira: fix shelf | Overdue | due Day 1, Afternoon.
+E015 | Day 1, Evening | Session 2 | User: Actually, my name is Alex.
+E016 | Day 1, Evening | Session 2 | Mira: Understood, Alex. I've updated that for you.
+E017 | Day 1, Evening | Session 2 | App closed.
+E018 | Day 2, Evening | Session 2 | Simulated time advanced to Day 2, Evening
+E019 | Day 2, Evening | Session 3 | App opened.
+E020 | Day 2, Evening | Session 3 | Proactive check-in requested.
+E021 | Day 2, Evening | Session 3 | Mira: Hey Alex, you still have that shelf to fix from yesterday. How's that coming along?
+E022 | Day 2, Evening | Session 3 | User: What is my name?
+E023 | Day 2, Evening | Session 3 | Mira: You told me your name is Alex.
+E024 | Day 2, Evening | Session 3 | User: What is my hometown?
+E025 | Day 2, Evening | Session 3 | Mira: I don't have that information yet (hometown).
+
+MEMORIES
+M001 | name: Alex | source E003
+E003 | Day 1, Morning | Created: Sam
+E015 | Day 1, Evening | Corrected 'Sam' to 'Alex'.
+M002 | fix shelf | Overdue | due Day 1, Afternoon | source E003
+E003 | Day 1, Morning | Planned for Day 1, Afternoon
+E007 | Day 1, Evening | Deadline Day 1, Afternoon passed; task remains outstanding.
+E011 | Day 1, Evening | User reported not completed; remains outstanding.
+
+TRACES
+Day 1, Morning | Session 1 | Offline check-in | retrieved: 
+Displayed reply: Hi! What are you planning to do today?
+
+Day 1, Morning | Session 1 | Gemini / proposed operations | E003
+User: My name is Sam. I promise to fix my shelf by this afternoon.
+set_fact -> M001 | name: Sam | source E003
+add_task -> M002 | fix shelf | Pending | due Day 1, Afternoon | source E003
+C# processed IDs: M001, M002
+Model-reported references: none
+Displayed reply: Nice to meet you, Sam. I've noted down that you're planning to fix your shelf this afternoon.
+
+Day 1, Evening | Session 2 | Gemini check-in | E009 | C# selected: M002, M001 | Model-reported references: M001, M002 | No writes allowed.
+Displayed reply: Hey Sam. I noticed the shelf is still on your list from earlier today—did you manage to get that fixed?
+
+Day 1, Evening | Session 2 | Gemini / proposed operations | E011
+User: I did not fix the shelf.
+not_done -> M002 | fix shelf | Overdue | due Day 1, Afternoon | source E011
+C# processed IDs: M002
+Model-reported references: M002
+Displayed reply: No worries, Sam. We can move it to another day if you'd like, or just keep it on the list for now.
+
+Day 1, Evening | Session 2 | Gemini / proposed operations | E013
+User: Did I keep my promise to fix the shelf?
+Retrieved M002 from E011
+C# processed IDs: M002
+Model-reported references: M002
+Explicit recall answered from C# records.
+Displayed reply: fix shelf | Overdue | due Day 1, Afternoon.
+
+Day 1, Evening | Session 2 | Gemini / proposed operations | E015
+User: Actually, my name is Alex.
+set_fact -> M001 | name: Alex | source E015
+C# processed IDs: M001
+Model-reported references: M001
+Displayed reply: Understood, Alex. I've updated that for you.
+
+Day 2, Evening | Session 3 | Gemini check-in | E020 | C# selected: M002, M001 | Model-reported references: M001, M002 | No writes allowed.
+Displayed reply: Hey Alex, you still have that shelf to fix from yesterday. How's that coming along?
+
+Day 2, Evening | Session 3 | Gemini / proposed operations | E022
+User: What is my name?
+Retrieved M001 from E015
+C# processed IDs: M001
+Model-reported references: M001, M002
+Explicit recall answered from C# records.
+Displayed reply: You told me your name is Alex.
+
+Day 2, Evening | Session 3 | Gemini / proposed operations | E024
+User: What is my hometown?
+Lookup recall_fact / hometown: no matching record.
+C# processed IDs: none
+Model-reported references: M001
+Explicit recall answered from C# records.
+Displayed reply: I don't have that information yet (hometown).
+

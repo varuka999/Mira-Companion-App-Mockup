@@ -25,6 +25,10 @@ Mira is split into three main pages:
 - **Memory:** A closer look at what Mira actually remembers, where that information came from, and how it has changed over time.
 
 Time can be advanced manually, allowing the user to simulate closing the app and returning to it later in the day, or even several days later.
+<img width="230" height="405" alt="Screenshot 2026-12-15 133628" src="https://github.com/user-attachments/assets/00f812d7-2c2c-4901-8b8f-95eee47e9c9c" />
+<img width="230" height="405" alt="Screenshot 2026-12-15 133639" src="https://github.com/user-attachments/assets/50de4fb7-3e78-4d55-9396-038d4e0cd93c" />
+<img width="230" height="405" alt="Screenshot 2026-12-15 133739" src="https://github.com/user-attachments/assets/0bdf21df-3e45-4de6-a7f5-e10c19df1782" />
+<img width="230" height="405" alt="Screenshot 2026-12-15 133322" src="https://github.com/user-attachments/assets/2f2147d2-df74-4ad2-a9b2-c62da1103b8b" />
 
 ## Implementation
 
